@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Card Bilder</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.upload-container {
+    margin-bottom: 20px;
+}
+
+.flip-card {
+    width: 852px;
+    height: 500px;
+    perspective: 800px;
+}
+
+.flip-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.flip-front img,
+.flip-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flip-back {
+    transform: rotateY(180deg);
+}
+</style>
+</head>
+
+<body>
+
+<h2>2 Bilder Flip Effekt</h2>
+
+<div class="upload-container">
+    <input type="file" id="img1" accept="image/*">
+    <input type="file" id="img2" accept="image/*">
+</div>
+
+<div class="flip-card" id="card">
+    <div class="flip-inner">
+        <div class="flip-front">
+            <img id="frontImg" src="" alt="">
+        </div>
+        <div class="flip-back">
+            <img id="backImg" src="" alt="">
+        </div>
+    </div>
+</div>
+
+<script>
+const img1Input = document.getElementById("img1");
+const img2Input = document.getElementById("img2");
+const frontImg = document.getElementById("frontImg");
+const backImg = document.getElementById("backImg");
+const card = document.getElementById("card");
+
+img1Input.addEventListener("change", function() {
+    const file = this.files[0];
+    if(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            frontImg.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+img2Input.addEventListener("change", function() {
+    const file = this.files[0];
+    if(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            backImg.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+card.addEventListener("click", function() {
+    card.classList.toggle("flipped");
+});
+</script>
+
+</body>
+</html>
